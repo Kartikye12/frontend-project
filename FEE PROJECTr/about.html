@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Nike</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #121212, #1e1e1e);
+            color: #f1f1f1;
+            line-height: 1.6;
+        }
+
+        h2, h3, h1 {
+            color: #ffcb05;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: #333;
+            padding: 10px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .navbar ul li {
+            display: inline;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            background-color: #ffcb05;
+            color: #333;
+            border-radius: 5px;
+        }
+
+        /* Header Section */
+        .header {
+            background: url('https://img.freepik.com/free-vector/silhouettes-modern-background_1048-3022.jpg?t=st=1732864488~exp=1732868088~hmac=bf0729de8a55b55b9063498b351cfac003023b3e31e6726acf07a0cad7e960c9&w=740');
+            background-color: rgba(0, 0, 0, 0.5);
+            height: 450px;
+            color: white;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-size: cover;
+            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.7);
+            margin-top: 60px; /* Adjust to avoid overlap with navbar */
+        }
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeIn 2s ease-in-out;
+        }
+        .header p {
+            font-size: 1.6rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: lighter;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        /* Fade-In Animation */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            animation: fadeIn 2s ease-in-out;
+        }
+        .section p {
+            font-size: 1.2rem;
+            margin: 0 10px;
+            color: #ddd;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .section img {
+            width: 100%;
+            max-width: 1200px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        /* Who We Are Section */
+        .who-we-are {
+            background:  url('https://th.bing.com/th/id/OIP.7CMWbBPvx87MSMG0IwYFiwHaFE?rs=1&pid=ImgDetMain') center/cover no-repeat;
+            background-size:cover;
+            color: white;
+            padding:88px 0;
+            text-align: center;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: url('https://as1.ftcdn.net/v2/jpg/04/65/77/14/1000_F_465771450_GJZbQehYgzXdsRMUBqRbR5cJPZLUXgKf.jpg');
+            background-color:#ffffff;
+            padding: 80px 20px;
+        }
+        .team-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .team {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .team-member {
+            background-color: #333333;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            width: 250px;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: pointer;
+            opacity: 0.9;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            opacity: 1;
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .team-member h3 {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            color: #ffcb05;
+        }
+
+        .team-member p {
+            font-size: 1rem;
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #121212;
+            color: white;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer h3 {
+            font-size: 1.5rem;
+            color: #ffcb05;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer ul li a {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer ul li a:hover {
+            color: #ffcb05;
+        }
+
+        .footer ul.social-media {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer ul.social-media li {
+            font-size: 1.5rem;
+        }
+
+        .footer ul.social-media li a {
+            color: #bbb;
+        }
+
+        .footer ul.social-media li a:hover {
+            color: #ffcb05;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer .footer-column {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .navbar ul li a {
+                padding: 8px 15px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Navbar Section -->
+    <div class="navbar">
+        <ul>
+            <li><a href="main.html">Home</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="login2.html">Login</a></li>
+            <li><a href="index.html">Sign Up</a></li>
+        </ul>
+    </div>
+
+    <!-- Header Section -->
+    <div class="header">
+        <h1>About Us</h1>
+        <p>Leading the Way in Sports Innovation | Nike</p>
+    </div>
+
+    <!-- Who We Are Section -->
+    <div class="who-we-are">
+        <h2>Who We Are</h2>
+        <p>We are Nike, the world's leading innovator in sports footwear, apparel, and equipment. Our mission is to bring inspiration and innovation to every athlete on the planet.</p>
+        <img src="nike5.png" alt="Nike Shoes">
+    </div>
+
+    <!-- Team Section -->
+    <div class="team-section">
+        <h2>Meet Our Team</h2>
+        <div class="team">
+            <div class="team-member">
+                <img src="./divyansh.jpg" alt="Divyansh Sharma">
+                <h3>Divyansh Sharma</h3>
+                <p>Founder</p>
+            </div>
+            <div class="team-member">
+                <img src="./kartikey.jpg" alt="Kartikey Swarup">
+                <h3>Kartikey Swarup</h3>
+                <p>President & CEO</p>
+            </div>
+            <div class="team-member">
+                <img src="./dilpreet.jpg" alt="Dilpreet">
+                <h3>Dilpreet</h3>
+                <p>Global Brand Ambassador</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer">
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <ul class="social-media">
+                <li><a href="https://www.facebook.com/" target="_blank">&#xf09a; Facebook</a></li>
+                <li><a href="https://www.instagram.com/" target="_blank">&#xf16d; Instagram</a></li>
+                <li><a href="https://www.twitter.com/" target="_blank">&#xf099; Twitter</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul>
+                <li><a href="mailto:sharmadivyansh1249@gmail.com">Email: sharmadivyansh1249@gmail.com</a></li>
+                <li><a href="#">Store Locations</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Phone: 8580991249</a></li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>

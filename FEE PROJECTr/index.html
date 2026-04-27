@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Signup Form Using Bootstrap 5</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body> 
+    <section class="wrapper">
+        <div class="container">
+            <div class="col-sm-8 offset-sm-2 col-lg-6 offset-lg-3 col-xl-4 offset-xl-4 text-center">
+                <div class="logo">
+                    <img decoding="async" src="2.jpg" class="img-fluid" alt="logo">
+                </div>
+                <form class="rounded bg-white shadow p-5">
+                    <h3 class="text-dark fw-bolder fs-4 mb-2">Create an Account</h3>
+                    <div class="fw-normal text-muted mb-2">
+                        Already have an account? <a href="login2.html" class="text-primary fw-bold text-decoration-none">Sign in here</a>
+                    </div>
+                    <div class="text-center text-muted text-uppercase mb-2">or</div>
+                    <a href="https://your-google-sign-in-url.com" class="btn btn-light login_with w-100 mb-4">
+                        <img decoding="async" src="1.jpg" class="img-fluid me-3">Sign in with Google</a>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingFirstName" placeholder="First Name" required>
+                        <label for="floatingFirstName">First Name</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingLastName" placeholder="Last Name" required>
+                        <label for="floatingLastName">Last Name</label>
+                    </div> 
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="floatingInput" placeholder="Email address" required>
+                        <label for="floatingInput">Email address</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="floatingPassword" placeholder="Password" required>
+                        <label for="floatingPassword">Password</label>
+                        <span class="password-info mt-2">Use 8 or more characters with a mix of uppercase, lowercase, numbers, & symbols.</span>
+                    </div> 
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="floatingConfirmPassword" placeholder="Confirm Password" required>
+                        <label for="floatingConfirmPassword">Confirm Password</label>
+                    </div> 
+                    <div class="form-check d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" id="gridCheck" checked>
+                        <label class="form-check-label ms-2" for="gridCheck">
+                          I Agree <a href="#">Terms and conditions</a>.
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit_btn w-100 my-4">Continue</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.querySelector('.submit_btn').addEventListener('click', function (event) {
+            event.preventDefault(); // Prevent form submission
+            
+            const email = document.getElementById('floatingInput').value;
+            const password = document.getElementById('floatingPassword').value;
+            const confirmPassword = document.getElementById('floatingConfirmPassword').value;
+
+            // Password validation regex
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+            if (!email || !password || !confirmPassword) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            if (!passwordRegex.test(password)) {
+                alert('Password must be at least 8 characters long and include a mix of uppercase, lowercase, numbers, and symbols.');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match. Please try again.');
+                return;
+            }
+
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userPassword', password);
+            alert('Sign up successful! Please login.');
+            window.location.href = 'login2.html'; // Redirect to login page
+        });
+
+        // Optional: Real-time validation feedback for "Confirm Password"
+        document.getElementById('floatingConfirmPassword').addEventListener('input', function () {
+            const password = document.getElementById('floatingPassword').value;
+            const confirmPassword = this.value;
+            if (password !== confirmPassword) {
+                this.setCustomValidity('Passwords do not match.');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+    </script>
+</body>
+</html>
+
